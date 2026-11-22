@@ -1,0 +1,166 @@
+{
+  "id": 3,
+  "title": "山戴帽",
+  "act": "第一幕 · 学会看天",
+  "season": "春末",
+  "subtitle": "天色随刻而变，莫只凭清晨一面断吉凶",
+  "forecastDay": "今日",
+  "timeSlots": [
+    {
+      "id": "dawn",
+      "label": "清晨",
+      "weatherTint": "morning-clear"
+    },
+    {
+      "id": "noon",
+      "label": "正午",
+      "weatherTint": "overcast-heavy"
+    }
+  ],
+  "intro": [
+    {
+      "who": "阿水",
+      "avatar": "ashui",
+      "text": "今儿一大早青屏山顶露得清清爽爽，云只在山腰缠着，我打算趁早把船往深海放！"
+    },
+    {
+      "who": "小满",
+      "avatar": "xiaoman",
+      "text": "（鲁伯说过“天无半日不变”，先别急着定夺——我得等到了正午，把清晨和正午的山色对照着看。）"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "cloud_waist",
+      "zone": "青屏山",
+      "x": 340,
+      "y": 265,
+      "timeSlot": "dawn",
+      "clue": "清晨云缠山腰",
+      "real": true,
+      "artType": "cloud_waist",
+      "closeupTitle": "清晨 · 白云缠绕山腰",
+      "description": "晨光里，一条薄薄白雾松散地系在青屏山腰间，山巅石峰历历分明，看似无雨之象。"
+    },
+    {
+      "id": "morning_sun",
+      "zone": "东海",
+      "x": 1920,
+      "y": 190,
+      "timeSlot": "dawn",
+      "clue": "晨间晴朗",
+      "real": false,
+      "artType": "morning_sun",
+      "closeupTitle": "清晨 · 东海晴光微澜",
+      "description": "朝阳贴着海面升起，水上铺了浅浅一层金光。阿水望着海口说，今儿个看样子能多下几网。"
+    },
+    {
+      "id": "cloud_cap",
+      "zone": "青屏山",
+      "x": 320,
+      "y": 155,
+      "timeSlot": "noon",
+      "clue": "正午云罩山顶",
+      "real": true,
+      "artType": "cloud_cap",
+      "closeupTitle": "正午 · 浓云严严压住山顶",
+      "description": "到了正午，山腰白雾非但没散，反而浓重聚拢、直攀顶峰，给青屏山扣上一顶厚实的青灰云帽！"
+    },
+    {
+      "id": "damp_breeze",
+      "zone": "田野",
+      "x": 560,
+      "y": 365,
+      "timeSlot": "noon",
+      "clue": "午间山风带湿",
+      "real": true,
+      "artType": "damp_breeze",
+      "closeupTitle": "正午 · 山风压竹带潮",
+      "description": "从青屏山谷吹来的风变得沉闷潮润，山脚竹林沙沙作响，水汽越聚越重。"
+    },
+    {
+      "id": "dry_stone",
+      "zone": "云屏镇",
+      "x": 1240,
+      "y": 464,
+      "timeSlot": "noon",
+      "clue": "茶棚石阶干白",
+      "real": false,
+      "artType": "dry_stone",
+      "closeupTitle": "正午 · 茶棚前的两级石阶",
+      "description": "檐下两级青石干得发白。摆茶摊的把凳子挪到檐外，说晌午都还干着，下午也能接着摆。"
+    }
+  ],
+  "unlockProverbs": [5],
+  "logicalPairs": [
+    {
+      "clueId": "cloud_waist",
+      "proverbId": 5,
+      "implies": ["今日晴"],
+      "deductionLabel": "晨云拦腰⇒无雨",
+      "isTruth": false,
+      "supersededByClueId": "cloud_cap"
+    },
+    {
+      "clueId": "cloud_cap",
+      "proverbId": 5,
+      "implies": ["傍晚转雨"],
+      "deductionLabel": "午云戴帽⇒转雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "damp_breeze",
+      "proverbId": 5,
+      "implies": ["傍晚转雨"],
+      "deductionLabel": "山气转湿⇒转雨",
+      "isTruth": true
+    }
+  ],
+  "weatherOptions": ["今日晴", "傍晚转雨", "全天大雨", "今日大风"],
+  "adviceOptions": [
+    {
+      "id": "sail_far",
+      "text": "阿水：晴好无碍，可赴远洋"
+    },
+    {
+      "id": "sail_near",
+      "text": "阿水：近海早归，莫去远洋"
+    },
+    {
+      "id": "dry_all_day",
+      "text": "桂嫂：放心晒满一整天"
+    }
+  ],
+  "answer": {
+    "weather": "傍晚转雨",
+    "chainsRequired": 1,
+    "adviceId": "sail_near"
+  },
+  "hints": [
+    "千万别只看了清晨就盖印！点画面右下角的「清晨 ⇄ 正午」按钮，看看到了午时青屏山顶变成什么模样。",
+    "用正午看到的「正午云罩山顶」配第 5 条谚语「有雨山戴帽，无雨云拦腰」，天气选「傍晚转雨」，嘱咐阿水近海早归。"
+  ],
+  "reveal": {
+    "weatherAnim": "rain-evening",
+    "summary": "申末酉初，青屏山顶乌云滚落海口，倾盆雨幕随之罩住港湾。",
+    "reactions": {
+      "perfect": "阿水收帆踩上码头时刚好落雨点，啧啧赞道：“亏得你午时又抬眼看了一回山顶，要真去了远海可要吃大亏！”",
+      "weatherCorrect": "傍晚果然转雨了，阿水看云色不对勉强赶回近港，嘴上嘀咕小满嘱咐没交待明白。",
+      "weatherWrongAdviceCorrect": "傍晚的雨打在了说晴的榜上。阿水依嘱只在近海下网，赶在第一阵雨前把船摇回了港。",
+      "weatherWrong": "午后山顶黑云罩下、傍晚风雨大作！阿水被骤雨淋在半海里，狼狈摇橹摸回岸边。"
+    }
+  },
+  "masterNotes": [
+    {
+      "proverbId": 5,
+      "text": "晨拦腰而午戴帽，低空水汽聚升之变；观天须看势，不可执一端。"
+    }
+  ],
+  "reviewObservation": "清早的晴光和眼下没湿的石阶，只记得住眼前这一刻。复查山顶，看云从山腰爬上山巅，才知道接下来会怎么变。",
+  "weatherLog": {
+    "day": "第 3 日（春末）",
+    "weather": "傍晚转雨",
+    "note": "晨云拦腰，午时转为山戴帽"
+  },
+  "flags": {}
+}

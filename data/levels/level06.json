@@ -1,0 +1,160 @@
+{
+  "id": 6,
+  "title": "十雾九晴",
+  "act": "第二幕 · 谚语会骗人",
+  "season": "夏",
+  "subtitle": "同样是白茫茫大雾，须翻看往日天气日志方知晴阴",
+  "forecastDay": "今日",
+  "timeSlots": [
+    {
+      "id": "dawn",
+      "label": "清晨",
+      "weatherTint": "heavy-fog"
+    }
+  ],
+  "intro": [
+    {
+      "who": "桂嫂",
+      "avatar": "guisao",
+      "text": "今儿一大早满镇白茫茫一片，十步外连灶房门都看不真切！俗话说“十雾九晴”，可有时起雾也会阴一整天呀？"
+    },
+    {
+      "who": "小满",
+      "avatar": "xiaoman",
+      "text": "（只盯着眼前的雾可断不准——我得翻翻右下角的「天气日志」，看看这几天连着是什么天色。）"
+    }
+  ],
+  "weatherLogClue": {
+    "hotspotId": "log_recent_rain",
+    "buttonLabel": "摘录「前几日连雨」入速写本"
+  },
+  "hotspots": [
+    {
+      "id": "heavy_fog",
+      "zone": "云屏镇",
+      "x": 1180,
+      "y": 340,
+      "timeSlot": "dawn",
+      "clue": "满镇大雾",
+      "real": true,
+      "artType": "heavy_fog",
+      "closeupTitle": "乳白晨雾笼罩云屏镇",
+      "description": "浓白水雾贴地漫开，远山几乎隐在宣纸留白里，只剩近处屋檐淡墨轮廓，空中却并无厚云下压。"
+    },
+    {
+      "id": "log_recent_rain",
+      "zone": "青屏山",
+      "x": 265,
+      "y": 280,
+      "timeSlot": "dawn",
+      "clue": "日志：前几日连雨",
+      "real": true,
+      "artType": "log_recent_rain",
+      "closeupTitle": "观天台案卷 · 近几日连绵有雨",
+      "description": "翻开案头及右侧「天气日志」实录：前几日先是午后雨、傍晚转雨，昨日又落了上午雨——地气湿透、夜空昨夜始开。"
+    },
+    {
+      "id": "fog_birds",
+      "zone": "云屏镇",
+      "x": 980,
+      "y": 395,
+      "timeSlot": "dawn",
+      "clue": "雾里的鸟叫",
+      "real": false,
+      "artType": "fog_birds",
+      "closeupTitle": "浓雾深处枝头鸟鸣",
+      "description": "浓雾树冠里几只山雀啾啾鸣叫，听着热闹，可雾中雀鸣无从辨别是久晴还是久雨。"
+    },
+    {
+      "id": "fog_dull_rumor",
+      "zone": "渔港",
+      "x": 1660,
+      "y": 475,
+      "timeSlot": "dawn",
+      "clue": "港边闷雾传言",
+      "real": false,
+      "artType": "fog_dull_rumor",
+      "closeupTitle": "渔港水手抱怨阴雾难散",
+      "description": "港边水手见雾气厚重便笃定“这雾湿闷得很，八成是久晴后要转连阴天”。"
+    }
+  ],
+  "unlockProverbs": [9],
+  "logicalPairs": [
+    {
+      "clueId": "heavy_fog",
+      "proverbId": 9,
+      "implies": ["雾散后转晴", "久晴转阴"],
+      "deductionLabel": "见大雾⇒待查前天色",
+      "isTruth": true
+    },
+    {
+      "clueId": "log_recent_rain",
+      "proverbId": 9,
+      "implies": ["雾散后转晴"],
+      "deductionLabel": "久雨起雾⇒必转晴",
+      "isTruth": true
+    },
+    {
+      "clueId": "fog_dull_rumor",
+      "proverbId": 9,
+      "implies": ["久晴转阴"],
+      "deductionLabel": "水手说久晴⇒大雾转阴",
+      "isTruth": false
+    }
+  ],
+  "weatherOptions": ["雾散后转晴", "久晴转阴", "全天暴雨", "午后起风"],
+  "adviceOptions": [
+    {
+      "id": "wait_fog_clear",
+      "text": "桂嫂：待日出雾散再摊晒；阿水：雾散可出海"
+    },
+    {
+      "id": "no_dry_all_day",
+      "reactionKey": "lostDryingTime",
+      "text": "桂嫂：阴湿难散，今日歇工莫晒"
+    },
+    {
+      "id": "sail_in_fog",
+      "reactionKey": "sailedInFog",
+      "text": "阿水：不必等雾散，摸黑先出远海"
+    }
+  ],
+  "answer": {
+    "weather": "雾散后转晴",
+    "chainsRequired": 2,
+    "adviceId": "wait_fog_clear"
+  },
+  "hints": [
+    "第 9 条谚语说「久雨大雾必晴，久晴大雾必阴」——只看眼前的大雾还不够，快看看右侧「天气日志」里前几日是不是连雨！",
+    "在天气日志面板点击摘录「前几日连雨」（或在观天台点击日志案卷），与「满镇大雾」一起配第 9 条谚语，报「雾散后转晴」。"
+  ],
+  "reveal": {
+    "weatherAnim": "fog-clear",
+    "summary": "巳时太阳升高，浓雾如同揭开的白纱迅速消散，露出一碧如洗的晴天。",
+    "reactions": {
+      "perfect": "日头穿破雾气后晒场立刻暖透！桂嫂笑道：“你连前几天的天气账都翻得明明白白，真像老鲁伯的做派！”",
+      "weatherCorrect": "雾果真散成了大晴天，只是嘱咐没说明时机，阿水差点顶着浓雾撞上礁石。",
+      "weatherWrongAdviceCorrect": "晌午雾散，太阳露了脸。桂嫂这才摊开晒匾，阿水也等到看清航道才起锚，两人都照着嘱咐赶上了好天。",
+      "sailedInFog": "阿水摸着浓雾解缆离岸，船头差点擦上礁石。雾散后他望见礁尖，回港时还捏着一把汗。",
+      "lostDryingTime": "晌午雾已散尽，晒场从午后一直亮到日落。桂嫂听了全天停晒的嘱咐，让这一日好太阳白白照着空匾。",
+      "weatherWrong": "晌午大雾一扫而空、烈日高悬，可全镇还收着农具船缆，白白耽误了一天好日头。"
+    }
+  },
+  "masterNotes": [
+    {
+      "proverbId": 9,
+      "text": "久雨之后夜放晴，地面湿重而起辐射雾，日出即散主晴；久晴骤起大雾，多为暖湿压境转阴。雾不可单看当日。"
+    }
+  ],
+  "storyFragment": {
+    "title": "鲁伯手记残页 · 其一",
+    "text": "（夹在天气日志底页的一张薄纸）“连月推算夏汛，近来潮声总早半个时辰，闷热亦异于往年。半年前我把压箱底的五十年前旧县志全翻了出来……”"
+  },
+  "reviewObservation": "雾中雀鸣无从辨晴阴，港边水手也忘了前几日连着落雨。记住，天时如接力，往日实录本身就是今日的线索。",
+  "weatherLog": {
+    "day": "第 6 日（夏）",
+    "weather": "雾散后转晴",
+    "note": "连雨之后晨起大雾，日高雾散转晴"
+  },
+  "flags": {}
+}

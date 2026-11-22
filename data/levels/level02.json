@@ -1,0 +1,166 @@
+{
+  "id": 2,
+  "title": "燕低飞",
+  "act": "第一幕 · 学会看天",
+  "season": "春",
+  "subtitle": "虫鸟同躁，两相印证方敢定夺",
+  "forecastDay": "今日",
+  "timeSlots": [
+    {
+      "id": "dawn",
+      "label": "清晨",
+      "weatherTint": "overcast-light"
+    }
+  ],
+  "intro": [
+    {
+      "who": "豆子",
+      "avatar": "douzi",
+      "text": "小满姐！快来看！今早的燕子贴着我头顶刷刷飞过去，吓我一跳！"
+    },
+    {
+      "who": "桂嫂",
+      "avatar": "guisao",
+      "text": "镇口算命摊刚挂出“今日大吉”的红幡呢，我这刚摊开的谷子，到底收不收呀？"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "swallow",
+      "zone": "云屏镇",
+      "x": 1380,
+      "y": 295,
+      "timeSlot": "dawn",
+      "clue": "燕子低飞",
+      "real": true,
+      "artType": "swallow",
+      "closeupTitle": "巷口燕子贴地低飞",
+      "description": "几只紫燕从屋檐下一头扎低，贴着青石巷飞进稻田。来回几趟，翅尖都快扫到草叶。"
+    },
+    {
+      "id": "ants",
+      "zone": "田野",
+      "x": 830,
+      "y": 565,
+      "timeSlot": "dawn",
+      "clue": "蚂蚁搬家",
+      "real": true,
+      "artType": "ants",
+      "closeupTitle": "田埂蚁群急迁高处",
+      "description": "密密麻麻的黑蚁衔着白卵沿着田埂斜坡拼命往高处爬去，洞口湿漉漉的。"
+    },
+    {
+      "id": "dragonfly",
+      "zone": "田野",
+      "x": 620,
+      "y": 515,
+      "timeSlot": "dawn",
+      "clue": "蜻蜓贴地",
+      "real": true,
+      "artType": "dragonfly",
+      "closeupTitle": "田间蜻蜓低掠稻梢",
+      "description": "成群蜻蜓翅膀沉重，只在齐膝高的禾苗与水沟间盘旋，与飞虫一并压低高度。"
+    },
+    {
+      "id": "fortune",
+      "zone": "云屏镇",
+      "x": 1510,
+      "y": 475,
+      "timeSlot": "dawn",
+      "clue": "算命：今日大吉",
+      "real": false,
+      "artType": "fortune",
+      "closeupTitle": "算命摊“今日大吉”幡",
+      "description": "竹竿上挂着一面「今日大吉」的红幡。摊主说桂嫂只管晒谷，旁边几张待挂的红幡也印着同样四个字。"
+    },
+    {
+      "id": "sheltered_smoke",
+      "zone": "渔港",
+      "x": 1715,
+      "y": 350,
+      "timeSlot": "dawn",
+      "clue": "巷尾炊烟直上",
+      "real": false,
+      "artType": "sheltered_smoke",
+      "closeupTitle": "鱼棚后巷的一缕炊烟",
+      "description": "夹在两道高墙间的灶烟直直冒起。烟一越过墙头，便被吹散在鱼棚的瓦脊上。"
+    }
+  ],
+  "unlockProverbs": [4],
+  "logicalPairs": [
+    {
+      "clueId": "swallow",
+      "proverbId": 3,
+      "implies": ["午后有雨"],
+      "deductionLabel": "燕低飞⇒午后雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "ants",
+      "proverbId": 4,
+      "implies": ["午后有雨"],
+      "deductionLabel": "蚁搬家⇒大雨至",
+      "isTruth": true
+    },
+    {
+      "clueId": "dragonfly",
+      "proverbId": 3,
+      "implies": ["午后有雨"],
+      "deductionLabel": "虫湿翼沉⇒将雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "sheltered_smoke",
+      "proverbId": 2,
+      "implies": ["今日晴"],
+      "deductionLabel": "烟直⇒天晴气稳",
+      "isTruth": false
+    }
+  ],
+  "weatherOptions": ["今日晴", "今日阴无雨", "午后有雨", "今日大风"],
+  "adviceOptions": [
+    {
+      "id": "dry_grain",
+      "text": "桂嫂：今日安心晒谷"
+    },
+    {
+      "id": "collect_grain",
+      "text": "桂嫂：午前收谷"
+    },
+    {
+      "id": "sail_early",
+      "text": "阿水：风平浪静早些出海"
+    }
+  ],
+  "answer": {
+    "weather": "午后有雨",
+    "chainsRequired": 2,
+    "adviceId": "collect_grain"
+  },
+  "hints": [
+    "豆子盯着天上飞的，也盯着田埂上走的。多找一处离地面近的动静，看看能不能相互印证。",
+    "本关需要两条推理链互相印证：试试把「燕子低飞」（或「蜻蜓贴地」）配第 3 条谚语，再把「蚂蚁搬家」配第 4 条谚语。"
+  ],
+  "reveal": {
+    "weatherAnim": "rain-afternoon",
+    "summary": "午时刚过，乌云聚起，一阵密密的春雨敲打着云屏镇青瓦。",
+    "reactions": {
+      "perfect": "桂嫂抹着笑：“幸亏听了小满的，午前就把谷子收进了仓！豆子，往后多跟着小满姐认天色！”",
+      "weatherCorrect": "午后果然落了大雨，只是没提前劝住桂嫂收谷，半场谷子险些遭了淋。",
+      "weatherWrong": "午后雨势骤来，桂嫂抢收不及淋湿了半筐谷子，豆子在一旁闷闷不乐。"
+    }
+  },
+  "masterNotes": [
+    {
+      "proverbId": 3,
+      "text": "湿重则虫翅沉，燕、蜻蜓皆低飞；然孤证易偏，物候两相印证方稳。"
+    }
+  ],
+  "reviewObservation": "红幡是招揽客人的。同样是烟直，这回只有墙里的一截直，出了巷就散了。隔日遇见旧兆，也要看清它出现的地方。",
+  "weatherLog": {
+    "day": "第 2 日（春）",
+    "weather": "午后有雨",
+    "note": "燕子低飞、蚂蚁搬家、蜻蜓贴地"
+  },
+  "flags": {}
+}

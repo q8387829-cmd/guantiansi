@@ -1,0 +1,213 @@
+{
+  "id": 7,
+  "title": "础润",
+  "act": "第二幕 · 谚语会骗人",
+  "season": "夏",
+  "subtitle": "观室内物证，在人情官压与天时真话间抉择",
+  "forecastDay": "明日",
+  "sceneType": "indoor",
+  "zones": [
+    { "label": "门廊", "x": 0 },
+    { "label": "正厅", "x": 0.34 },
+    { "label": "灶房", "x": 0.68 },
+    { "label": "案几", "x": 1 }
+  ],
+  "timeSlots": [
+    {
+      "id": "indoor",
+      "label": "室内",
+      "weatherTint": "indoor-humid"
+    }
+  ],
+  "intro": [
+    {
+      "who": "周县丞",
+      "avatar": "zhou",
+      "text": "小满观天吏，明日镇上龙王庙会要请县太爷来观礼，公文都拟好了。我看外头也没落雨，你这预报单最好写个“明日大晴”，大家都体面。"
+    },
+    {
+      "who": "小满",
+      "avatar": "xiaoman",
+      "text": "（周县丞的话带着官威……可今天天未全黑，我先去祠堂厅堂和灶房仔细查过物候，再决定这张榜怎么写。）"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "jar_sweating",
+      "zone": "灶房",
+      "x": 1520,
+      "y": 470,
+      "timeSlot": "indoor",
+      "clue": "水缸穿裙",
+      "real": true,
+      "artType": "jar_sweating",
+      "closeupTitle": "灶房冷水缸外壁凝珠",
+      "description": "装满井水的陶土大缸外壁下半截密密麻麻渗出一层水珠，顺着缸腹流下，宛如系了湿裙。"
+    },
+    {
+      "id": "pillar_damp",
+      "zone": "正厅",
+      "x": 950,
+      "y": 520,
+      "timeSlot": "indoor",
+      "clue": "柱础返潮",
+      "real": true,
+      "artType": "pillar_damp",
+      "closeupTitle": "正厅青石柱础泛黑渗水",
+      "description": "廊柱底下的青石墩冰凉潮湿，表面凝出深墨色的湿印，连贴地木柱脚也润了一圈。"
+    },
+    {
+      "id": "salt_clumped",
+      "zone": "灶房",
+      "x": 1780,
+      "y": 415,
+      "timeSlot": "indoor",
+      "clue": "盐罐结块",
+      "real": true,
+      "artType": "salt_clumped",
+      "closeupTitle": "木案粗盐罐受潮凝块",
+      "description": "掀开灶台陶盐罐盖，昨日还松散干爽的粗盐此刻黏连成硬块，勺背也沾起一层水汽。"
+    },
+    {
+      "id": "old_rheumatism",
+      "zone": "门廊",
+      "x": 568,
+      "y": 505,
+      "timeSlot": "indoor",
+      "clue": "老寒腿说“不疼”",
+      "real": false,
+      "artType": "old_rheumatism",
+      "closeupTitle": "门廊管事抚膝称“今儿不疼”",
+      "description": "庙祝抚着膝盖笑呵呵道：“前回变天我这老寒腿疼得厉害，今儿一点不酸，准定晴天！”"
+    },
+    {
+      "id": "official_almanac",
+      "zone": "案几",
+      "x": 2210,
+      "y": 484,
+      "timeSlot": "indoor",
+      "clue": "黄历“宜祭祀”",
+      "real": false,
+      "artType": "official_almanac",
+      "closeupTitle": "县丞案头黄历朱印",
+      "description": "案几上摊着盖了红印的官修黄历，明日一栏写着“大吉·宜祭祀祈福”，周县丞正拿眼角瞥着你。"
+    }
+  ],
+  "unlockProverbs": [10, 11, 12],
+  "logicalPairs": [
+    {
+      "clueId": "jar_sweating",
+      "proverbId": 10,
+      "implies": ["明日有雨"],
+      "deductionLabel": "水缸穿裙⇒大雨来临",
+      "isTruth": true
+    },
+    {
+      "clueId": "pillar_damp",
+      "proverbId": 11,
+      "implies": ["明日有雨"],
+      "deductionLabel": "础润而雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "salt_clumped",
+      "proverbId": 10,
+      "implies": ["明日有雨"],
+      "deductionLabel": "水汽凝重⇒将雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "salt_clumped",
+      "proverbId": 11,
+      "implies": ["明日有雨"],
+      "deductionLabel": "物返潮湿⇒将雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "old_rheumatism",
+      "proverbId": 12,
+      "implies": ["明日晴"],
+      "deductionLabel": "腿不疼⇒主晴（人证）",
+      "isTruth": false
+    },
+    {
+      "clueId": "official_almanac",
+      "proverbId": 12,
+      "implies": ["明日晴"],
+      "deductionLabel": "黄历宜祭⇒明日晴",
+      "isTruth": false
+    }
+  ],
+  "weatherOptions": ["明日晴", "明日有雨", "明日阴天", "明日大风"],
+  "adviceOptions": [
+    {
+      "id": "truth_shelter",
+      "requiredWeather": "明日有雨",
+      "text": "据实报雨：请周县丞搭棚改期庙会"
+    },
+    {
+      "id": "lie_sunny",
+      "requiredWeather": "明日晴",
+      "text": "顺从周县丞：张贴大晴，照常举办露天庙会"
+    },
+    {
+      "id": "delay_half",
+      "text": "折中应付：先摆戏台再观天气"
+    }
+  ],
+  "answer": {
+    "weather": "明日有雨",
+    "chainsRequired": 2,
+    "adviceId": "truth_shelter"
+  },
+  "flagEffects": {
+    "flagKey": "level7_truth",
+    "byWeather": {
+      "明日有雨": {
+        "value": "told_truth",
+        "label": "标记 B：顶住官压据实相告（守住观天司信誉）"
+      },
+      "明日晴": {
+        "value": "lied_for_official",
+        "label": "标记 B：顺从官压作伪报晴（信誉大损，终章恐难取信）",
+        "extraReputationDelta": -15
+      }
+    }
+  },
+  "hints": [
+    "人证关节痛受个人体质影响极大，黄历更是人情所托；水缸外壁凝水、青石柱础返潮、粗盐结块，才是做不得假的湿重物证。",
+    "用「水缸穿裙」配第 10 条、「柱础返潮」配第 11 条，选「明日有雨」，顶住周县丞压力选「据实报雨：搭棚改期庙会」。"
+  ],
+  "reveal": {
+    "weatherAnim": "rain-heavy",
+    "summary": "次日卯时起雨幕倾盆而下，整条庙会街巷淌满雨水。",
+    "reactions": {
+      "perfect": "多亏小满据实张榜，镇民连夜把供桌和戏棚挪进正殿避雨。县太爷巡视时反倒赞了周县丞一句“办事稳妥”，周县丞擦汗不敢再轻视小满。",
+      "weatherCorrect": "大雨如期浇下，庙会摆设虽手忙脚乱，镇民总算记着观天台报对了雨。",
+      "weatherWrong": "瓢泼大雨把露天庙会戏台淋得七零八落！周县丞甩袖把责任全推给观天台，乡民看着贴了“大晴”的榜单纷纷摇头。"
+    }
+  },
+  "masterNotes": [
+    {
+      "proverbId": 10,
+      "text": "水缸穿裙、盐罐结块，皆因暖湿骤至遇冷器凝水，实乃高湿铁证。"
+    },
+    {
+      "proverbId": 11,
+      "text": "苏洵云“月晕而风，础润而雨”；物证诚实，不可为人情势利改口。"
+    },
+    {
+      "proverbId": 12,
+      "text": "老寒腿疼痛因人因劳而异，乃不可靠人证，切不可入凭据。"
+    }
+  ],
+  "reviewObservation": "管事膝盖不疼与案上吉日黄历，一个是不稳人证、一个是官场颜面。观天吏手里攥的是全镇人命农时，只能认水缸与石础的实话。",
+  "weatherLog": {
+    "day": "第 7 日（夏）",
+    "weather": "大雨",
+    "note": "水缸穿裙、柱础返潮、盐罐结块"
+  },
+  "flags": {
+    "flagB": "level7_truth"
+  }
+}

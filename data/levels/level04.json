@@ -1,0 +1,203 @@
+{
+  "id": 4,
+  "title": "鱼鳞天",
+  "act": "第二幕 · 谚语会骗人",
+  "season": "初夏",
+  "subtitle": "两句相反的谚语都在天上应了景，谁才是真？",
+  "timeSlots": [
+    {
+      "id": "afternoon",
+      "label": "午后",
+      "weatherTint": "windy-bright"
+    }
+  ],
+  "intro": [
+    {
+      "who": "钱货郎",
+      "avatar": "qian",
+      "text": "哟，瞧这满天鱼鳞云！俗话说“鱼鳞天，不雨也风颠”，我得把货车苫布捂严实咯！"
+    },
+    {
+      "who": "桂嫂",
+      "avatar": "guisao",
+      "text": "瞎唬人！咱乡里老话明明讲“天上鱼鳞斑，晒谷不用翻”，日头还白亮亮晒着呢！"
+    },
+    {
+      "who": "阿水",
+      "avatar": "ashui",
+      "text": "别吵了，问小满！我这一船网正要放进东海深水，到底出不出海、谷子晒不晒？"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "mackerel_clouds",
+      "zone": "云屏镇",
+      "x": 1120,
+      "y": 135,
+      "timeSlot": "afternoon",
+      "clue": "鱼鳞云",
+      "real": true,
+      "artType": "mackerel_clouds",
+      "closeupTitle": "高空碎块鱼鳞云",
+      "description": "极高天穹铺开一排排整齐的碎块云片，犹如鱼鳞般排列。单看这片云，两句谚语似乎都能沾边。"
+    },
+    {
+      "id": "clouds_thickening",
+      "zone": "渔港",
+      "x": 1640,
+      "y": 165,
+      "timeSlot": "afternoon",
+      "clue": "云层渐厚",
+      "real": true,
+      "artType": "clouds_thickening",
+      "closeupTitle": "东海方向鱼鳞云渐厚",
+      "description": "细看海天交界那一侧的鱼鳞云，并未消散，反而一片压着一片逐渐厚实泛暗、向外铺开。"
+    },
+    {
+      "id": "whitecaps",
+      "zone": "东海",
+      "x": 2120,
+      "y": 480,
+      "timeSlot": "afternoon",
+      "clue": "海面白浪",
+      "real": true,
+      "artType": "whitecaps",
+      "closeupTitle": "东海海面翻起白浪",
+      "description": "天色尚亮，海面远处已接连涌起碎裂的白浪花，港边长风招展，风头分明在起！"
+    },
+    {
+      "id": "bright_sun",
+      "zone": "田野",
+      "x": 830,
+      "y": 390,
+      "timeSlot": "afternoon",
+      "clue": "天空晴朗",
+      "real": false,
+      "artType": "bright_sun",
+      "closeupTitle": "镇郊田头日头晴朗",
+      "description": "晒谷场上阳光依旧明晃晃的，没有半滴雨点，倒也晒得着谷。"
+    },
+    {
+      "id": "merchant_cart",
+      "zone": "云屏镇",
+      "x": 1430,
+      "y": 495,
+      "timeSlot": "afternoon",
+      "clue": "货郎捂车",
+      "real": false,
+      "artType": "merchant_cart",
+      "closeupTitle": "钱货郎把车捂得严实",
+      "description": "钱货郎蒙好苫布，又压上两块石头。他说这批干茶上回在山口淋坏过一筐，这次宁可多遮一层。"
+    }
+  ],
+  "unlockProverbs": [6, 7],
+  "logicalPairs": [
+    {
+      "clueId": "mackerel_clouds",
+      "proverbId": 6,
+      "implies": ["有风无雨", "大风有雨"],
+      "deductionLabel": "鱼鳞天⇒不雨也风颠",
+      "isTruth": true
+    },
+    {
+      "clueId": "clouds_thickening",
+      "proverbId": 6,
+      "implies": ["有风无雨", "大风有雨"],
+      "deductionLabel": "云渐厚⇒必起风",
+      "isTruth": true
+    },
+    {
+      "clueId": "whitecaps",
+      "proverbId": 6,
+      "implies": ["有风无雨", "大风有雨"],
+      "deductionLabel": "白浪涌⇒海起大风",
+      "isTruth": true
+    },
+    {
+      "clueId": "mackerel_clouds",
+      "proverbId": 7,
+      "implies": ["晴朗无风"],
+      "deductionLabel": "鱼鳞斑⇒晒谷晴",
+      "isTruth": false
+    },
+    {
+      "clueId": "bright_sun",
+      "proverbId": 7,
+      "implies": ["晴朗无风"],
+      "deductionLabel": "日照晴明⇒无风",
+      "isTruth": false
+    }
+  ],
+  "weatherOptions": ["晴朗无风", "有风无雨", "大风有雨", "阴天微风"],
+  "adviceOptions": [
+    {
+      "id": "dry_no_sail",
+      "text": "桂嫂：可以晒谷；阿水：莫出海"
+    },
+    {
+      "id": "dry_and_sail",
+      "reactionKey": "ashui_in_gale",
+      "text": "桂嫂：可以晒谷；阿水：照常出海"
+    },
+    {
+      "id": "keep_no_sail",
+      "reactionKey": "stayed_safe_wrong_weather",
+      "text": "桂嫂：收谷避雨；阿水：莫出海"
+    }
+  ],
+  "answer": {
+    "weather": "有风无雨",
+    "chainsRequired": 2,
+    "adviceId": "dry_no_sail"
+  },
+  "flagEffects": {
+    "flagKey": "level4_ashui",
+    "byAdvice": {
+      "dry_no_sail": {
+        "value": "stayed_safe",
+        "label": "标记 A：阿水听劝未出海（平安避风，信任小满）"
+      },
+      "keep_no_sail": {
+        "value": "stayed_safe",
+        "label": "标记 A：阿水听劝未出海（平安避风）"
+      },
+      "dry_and_sail": {
+        "value": "sailed_into_wind",
+        "label": "标记 A：阿水出海遇狂风（渔网受损，后续不再轻信预报）"
+      }
+    }
+  },
+  "hints": [
+    "两句“鱼鳞”谚语都在谚语簿里且都能亮起！区别在于：云究竟是在消散，还是在变厚？去东海和渔港那边看看云和海浪。",
+    "「云层渐厚」与「海面白浪」皆印证第 6 条「鱼鳞天，不雨也风颠」；有风但并无成片雨云，天象应选「有风无雨」，既可晒谷，务必劝阿水莫出海。"
+  ],
+  "reveal": {
+    "weatherAnim": "windy-dry",
+    "summary": "次日白日干爽无雨，却刮起呼呼狂风，东海浪头雪白翻卷。",
+    "reactions": {
+      "perfect": "桂嫂的谷子借风吹得干爽无比，阿水蹲在防波堤看着外海白浪心有余悸：“得亏听你的歇在港里！”",
+      "weatherWrongAdviceCorrect": "次日吹起旱风，榜上的天色没说准。桂嫂照你的嘱咐摊开谷子，借风晒了个透。阿水把船留在港里，看着外海的白浪庆幸没撒网。",
+      "stayed_safe_wrong_weather": "次日刮起旱风却未落雨。阿水平安留在港内躲过风浪，桂嫂却白忙活收了谷子。",
+      "ashui_in_gale": "旱风呼啸着吹过东海，虽未下雨，海上却掀起恶浪！阿水抢收渔网险些翻船，上岸后脸色铁青地瞪了观天台一眼。"
+    }
+  },
+  "masterNotes": [
+    {
+      "proverbId": 6,
+      "text": "鱼鳞天：云若渐厚、海面白浪起，主大风。"
+    },
+    {
+      "proverbId": 7,
+      "text": "鱼鳞斑：唯有高云很快消散、海面平缓时，方主干晴无风。"
+    }
+  ],
+  "reviewObservation": "日头亮，晒得着谷，可海面已经起白浪。货郎遮车是替茶叶多留一层防备，要判断风雨，还是得看云在变薄还是变厚。",
+  "weatherLog": {
+    "day": "第 4 日（初夏）",
+    "weather": "有风无雨",
+    "note": "鱼鳞云渐厚，东海起白浪"
+  },
+  "flags": {
+    "flagA": "level4_ashui"
+  }
+}

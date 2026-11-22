@@ -1,0 +1,175 @@
+{
+  "id": 5,
+  "title": "东虹西虹",
+  "act": "第二幕 · 谚语会骗人",
+  "season": "夏",
+  "subtitle": "太阳在哪边，彩虹就在对面；莫把东西看反",
+  "forecastDay": "今日",
+  "showCompass": true,
+  "timeSlots": [
+    {
+      "id": "dawn",
+      "label": "清晨",
+      "weatherTint": "rainbow-morning"
+    }
+  ],
+  "intro": [
+    {
+      "who": "豆子",
+      "avatar": "douzi",
+      "text": "小满姐！快抬头看青屏山那头，好大一道七彩长虹挂在天上！"
+    },
+    {
+      "who": "桂嫂",
+      "avatar": "guisao",
+      "text": "东海日头刚升起来，明晃晃亮着呢。老话说“东虹日头西虹雨”，这虹到底算东虹还是西虹呀？"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "morning_rainbow",
+      "zone": "青屏山",
+      "x": 560,
+      "y": 225,
+      "timeSlot": "dawn",
+      "clue": "清晨的彩虹",
+      "real": true,
+      "artType": "morning_rainbow",
+      "closeupTitle": "清晨水雾间的长虹",
+      "description": "此时不过卯末辰初，半空水汽未散，映出一条色泽浓艳的半圆长虹。若不看时辰与日影，单见虹影难分吉凶。"
+    },
+    {
+      "id": "rainbow_west",
+      "zone": "青屏山",
+      "x": 310,
+      "y": 190,
+      "timeSlot": "dawn",
+      "clue": "彩虹在西边",
+      "real": true,
+      "artType": "rainbow_west",
+      "closeupTitle": "罗盘定方 · 虹悬正西山脊",
+      "description": "对照速写本罗盘：青屏山在云屏镇正西。这道长虹正正跨在青屏山顶西天云脚之间，虹背浓云正缓缓东移。"
+    },
+    {
+      "id": "sun_east",
+      "zone": "东海",
+      "x": 2030,
+      "y": 190,
+      "timeSlot": "dawn",
+      "clue": "太阳在东边",
+      "real": true,
+      "artType": "sun_east",
+      "closeupTitle": "罗盘定方 · 朝阳初升东海",
+      "description": "云屏镇东临东海，此刻红日刚从正东海面跃出，阳光斜照镇瓦，人影一并朝西拉长——虹必生于太阳正对面！"
+    },
+    {
+      "id": "east_clear_sky",
+      "zone": "东海",
+      "x": 1740,
+      "y": 165,
+      "timeSlot": "dawn",
+      "clue": "东天明朗无云",
+      "real": false,
+      "artType": "east_clear_sky",
+      "closeupTitle": "清晨东海天色透亮",
+      "description": "顺着海港往东望去，清晨天穹干净透蓝。码头几名水手见东边放晴，直说上午断然落不下雨来。"
+    },
+    {
+      "id": "merchant_east_rumor",
+      "zone": "云屏镇",
+      "x": 1390,
+      "y": 485,
+      "timeSlot": "dawn",
+      "clue": "货郎指认东虹",
+      "real": false,
+      "artType": "merchant_east_rumor",
+      "closeupTitle": "钱货郎朝东指点彩虹",
+      "description": "钱货郎背对着山、只看早霞亮堂，含糊嚷道“晨虹见日头、必主好晴天”，差点把桂嫂也哄信了。"
+    }
+  ],
+  "unlockProverbs": [8],
+  "logicalPairs": [
+    {
+      "clueId": "morning_rainbow",
+      "proverbId": 8,
+      "implies": ["上午有雨"],
+      "deductionLabel": "晨虹在西⇒上午雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "rainbow_west",
+      "proverbId": 8,
+      "implies": ["上午有雨"],
+      "deductionLabel": "西虹⇒雨区东移",
+      "isTruth": true
+    },
+    {
+      "clueId": "sun_east",
+      "proverbId": 8,
+      "implies": ["上午有雨"],
+      "deductionLabel": "日东则虹西⇒有雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "east_clear_sky",
+      "proverbId": 8,
+      "implies": ["今日晴"],
+      "deductionLabel": "东天明朗⇒主晴",
+      "isTruth": false
+    },
+    {
+      "clueId": "merchant_east_rumor",
+      "proverbId": 8,
+      "implies": ["今日晴"],
+      "deductionLabel": "货郎所指东虹⇒日头晴",
+      "isTruth": false
+    }
+  ],
+  "weatherOptions": ["今日晴", "上午有雨", "午后转晴", "今日大风"],
+  "adviceOptions": [
+    {
+      "id": "avoid_morning_dry",
+      "text": "桂嫂：上午莫晒菜，先备遮雨篷"
+    },
+    {
+      "id": "dry_morning_now",
+      "text": "桂嫂：趁着东边日头亮，赶早晒菜"
+    },
+    {
+      "id": "sail_far_east",
+      "text": "阿水：东海晴好无碍，早早出海"
+    }
+  ],
+  "answer": {
+    "weather": "上午有雨",
+    "chainsRequired": 2,
+    "adviceId": "avoid_morning_dry"
+  },
+  "hints": [
+    "先看全景顶上的罗盘：青屏山在西、东海在东。彩虹永远背着太阳出现，清晨太阳在东海升起，虹便在西边！",
+    "选出「清晨的彩虹」「彩虹在西边」或「太阳在东边」中的两条，配第 8 条谚语「东虹日头西虹雨」，天气选「上午有雨」，嘱咐桂嫂上午莫晒菜。"
+  ],
+  "reveal": {
+    "weatherAnim": "rain-morning",
+    "summary": "辰末巳初，青屏山西侧浓云东移越过山脊，细密的阵雨很快浇透云屏镇。",
+    "reactions": {
+      "perfect": "桂嫂在屋檐下拍手称奇：“原来早上的虹在西边、晚上才在东边！亏你记着罗盘方位没叫我白摊一地菜！”",
+      "weatherCorrect": "上午果真下起阵雨，但嘱咐没跟上，桂嫂匆忙抓了一床破席去盖晒匾。",
+      "weatherWrongAdviceCorrect": "辰时一过就落了雨。桂嫂指着檐下搭好的篷子说：“你报的晴天没来，好在你也叫我先备了篷，菜没淋着。”",
+      "weatherWrong": "辰时刚过西边乌云滚压过来、大雨倾盆！桂嫂与货郎被浇了个措手不及。"
+    }
+  },
+  "masterNotes": [
+    {
+      "proverbId": 8,
+      "text": "虹必现于太阳对面：清晨日在东而虹在西，西来雨区正移向本镇，故上午主雨；傍晚则反之。"
+    }
+  ],
+  "reviewObservation": "清晨东海亮堂只是日光初照之处，雨云正从太阳背后的西山赶来；钱货郎背对着山张口顺口溜，把东西方完全说反了。",
+  "weatherLog": {
+    "day": "第 5 日（夏）",
+    "weather": "上午有雨",
+    "note": "晨日东升，西天见虹"
+  },
+  "flags": {}
+}

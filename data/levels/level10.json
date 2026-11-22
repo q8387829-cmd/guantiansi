@@ -1,0 +1,280 @@
+{
+  "id": 10,
+  "title": "大风",
+  "act": "第三幕 · 大风将至",
+  "season": "初秋",
+  "subtitle": "连看三日天象，推翻第一关成规，说服全镇避风",
+  "forecastDay": "明夜",
+  "timeSlots": [
+    {
+      "id": "day1",
+      "label": "第一日",
+      "weatherTint": "overcast-light"
+    },
+    {
+      "id": "day2",
+      "label": "第二日",
+      "weatherTint": "overcast-heavy"
+    },
+    {
+      "id": "day3",
+      "label": "第三日",
+      "weatherTint": "crimson-omen"
+    }
+  ],
+  "intro": [
+    {
+      "who": "小满",
+      "avatar": "xiaoman",
+      "text": "初秋这三天，云屏镇的空气怪得透不过气来……鲁伯在手记里写着“眼前的征兆和五十年前一模一样”。"
+    },
+    {
+      "who": "桂嫂",
+      "avatar": "guisao",
+      "text": "可大伙刚看第三天黄昏满天通红通红的晚霞，都欢呼着明儿是大晴天要出海晒大网呢！"
+    },
+    {
+      "who": "小满",
+      "avatar": "xiaoman",
+      "text": "（不对……这晚霞红得太不对劲了！我得把这三天的天象一条条照全，再拿出铁证去说服桂嫂、阿水和周县丞！）"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "day1_long_swell",
+      "zone": "东海",
+      "x": 2120,
+      "y": 480,
+      "timeSlot": "day1",
+      "clue": "第一日：无风长浪",
+      "real": true,
+      "artType": "day1_long_swell",
+      "closeupTitle": "第一日 · 海面无风涌来骇人长浪",
+      "description": "第一日港里丝风不起，东海深处却接连滚来又长又沉的涌浪，拍击防波堤轰隆作响，节奏远比第 8 关更紧！"
+    },
+    {
+      "id": "day1_seabirds_inland",
+      "zone": "渔港",
+      "x": 1650,
+      "y": 245,
+      "timeSlot": "day1",
+      "clue": "第一日：海鸟往岸上飞",
+      "real": true,
+      "artType": "day1_seabirds_inland",
+      "closeupTitle": "第一日 · 整群海鸟慌忙弃海入山",
+      "description": "成百上千只海鸥和海燕拼命振翅飞离海面，越过屋顶往青屏山深处逃散，连鱼获也不抢了。"
+    },
+    {
+      "id": "day1_calm_town",
+      "zone": "云屏镇",
+      "x": 1260,
+      "y": 380,
+      "timeSlot": "day1",
+      "clue": "第一日：镇巷无风",
+      "real": false,
+      "artType": "day1_calm_town",
+      "closeupTitle": "第一日 · 镇上酒旗垂落微风不起",
+      "description": "镇上老街静悄悄的，门帘动也不动，几位老翁还坐在槐树下摇蒲扇纳凉。"
+    },
+    {
+      "id": "day2_radiating_cirrus",
+      "zone": "云屏镇",
+      "x": 980,
+      "y": 145,
+      "timeSlot": "day2",
+      "clue": "第二日：卷云辐射铺开",
+      "real": true,
+      "artType": "day2_radiating_cirrus",
+      "closeupTitle": "第二日 · 高空丝缕卷云向全天辐射",
+      "description": "第二日天穹出现极高极薄的丝缕状卷云，仿佛一根根羽毛从东南海天同一点放射出来，迅速织满整个苍穹。"
+    },
+    {
+      "id": "day2_oppressive_heat",
+      "zone": "田野",
+      "x": 780,
+      "y": 420,
+      "timeSlot": "day2",
+      "clue": "第二日：异常闷热",
+      "real": true,
+      "artType": "day2_oppressive_heat",
+      "closeupTitle": "第二日 · 秋老虎般死沉闷热",
+      "description": "本该秋凉的时节，第二日却像扣在大锅底下一般闷热难当，人畜喘气费力，气压骤落。"
+    },
+    {
+      "id": "day3_blood_sunset",
+      "zone": "青屏山",
+      "x": 310,
+      "y": 175,
+      "timeSlot": "day3",
+      "clue": "第三日：火红异常晚霞",
+      "real": true,
+      "artType": "day3_blood_sunset",
+      "closeupTitle": "第三日 · 西天染遍妖异血红晚霞",
+      "description": "第三日黄昏，村口有人望着晚霞念起了“晚霞行千里”。小满翻到春日的速写对照：那时西天橙红透亮，今天却是低压的厚云，暗紫里透着一层血红。"
+    },
+    {
+      "id": "day3_master_record",
+      "zone": "青屏山",
+      "x": 265,
+      "y": 280,
+      "timeSlot": "day3",
+      "clue": "鲁伯旧记：五十年前同兆",
+      "real": true,
+      "artType": "day3_master_record",
+      "closeupTitle": "鲁伯旧案卷 · 五十年前百年大风实录",
+      "description": "观天台铁匣中泛黄的记录写得分明：“无风长浪、海鸟入林、辐射卷云、血红异霞——四兆同现，次夜百年狂风毁镇！”与眼前三天丝毫不差！"
+    },
+    {
+      "id": "day3_villagers_cheer",
+      "zone": "云屏镇",
+      "x": 1440,
+      "y": 465,
+      "timeSlot": "day3",
+      "clue": "乡邻欢呼“晚霞行千里”",
+      "real": false,
+      "artType": "day3_villagers_cheer",
+      "closeupTitle": "镇口乡邻指着红霞念谚语",
+      "description": "镇民见西山红彤彤一片，纷纷端碗出来念“朝霞不出门，晚霞行千里”，全忘了前两天海浪与卷云的异象。"
+    }
+  ],
+  "unlockProverbs": [],
+  "logicalPairs": [
+    {
+      "clueId": "day1_long_swell",
+      "proverbId": 14,
+      "implies": ["百年大风将至"],
+      "deductionLabel": "无风长浪⇒狂风降",
+      "isTruth": true
+    },
+    {
+      "clueId": "day1_seabirds_inland",
+      "proverbId": 3,
+      "implies": ["百年大风将至"],
+      "deductionLabel": "海鸟避逃⇒灾风将至",
+      "isTruth": true
+    },
+    {
+      "clueId": "day2_radiating_cirrus",
+      "proverbId": 13,
+      "implies": ["百年大风将至"],
+      "deductionLabel": "高空冰云辐射⇒大风",
+      "isTruth": true
+    },
+    {
+      "clueId": "day2_oppressive_heat",
+      "proverbId": 15,
+      "implies": ["百年大风将至"],
+      "deductionLabel": "低气压闷极⇒风暴前兆",
+      "isTruth": true
+    },
+    {
+      "clueId": "day3_blood_sunset",
+      "proverbId": 1,
+      "implies": ["明日大晴", "百年大风将至"],
+      "deductionLabel": "晚霞兆晴，血红异霞须对照海况",
+      "isTruth": true
+    },
+    {
+      "clueId": "day3_master_record",
+      "proverbId": 14,
+      "implies": ["百年大风将至"],
+      "deductionLabel": "五十年旧录印证⇒百年大风",
+      "isTruth": true
+    },
+    {
+      "clueId": "day3_villagers_cheer",
+      "proverbId": 1,
+      "implies": ["明日大晴"],
+      "deductionLabel": "乡邻引晚霞行千里⇒大晴",
+      "isTruth": false
+    },
+    {
+      "clueId": "day1_calm_town",
+      "proverbId": 2,
+      "implies": ["明日大晴"],
+      "deductionLabel": "街巷无风⇒天晴",
+      "isTruth": false
+    }
+  ],
+  "weatherOptions": ["明日大晴", "百年大风将至", "普通秋雨", "雾散转晴"],
+  "adviceOptions": [
+    {
+      "id": "evacuate_mountain",
+      "text": "鸣锣告警：大风暴将至，全镇立刻向青屏山高处撤离！"
+    },
+    {
+      "id": "normal_dry_sail",
+      "text": "晚霞行千里，明日照常出海晒粮"
+    },
+    {
+      "id": "wait_and_see",
+      "text": "仅加固门窗即可，不必劳师动众撤离"
+    }
+  ],
+  "answer": {
+    "weather": "百年大风将至",
+    "chainsRequired": 3,
+    "adviceId": "evacuate_mountain"
+  },
+  "persuasion": {
+    "title": "关键抉择 · 说服全镇向青屏山撤离",
+    "intro": "大风预报刚落印，镇口仍有犹豫与争吵。请依据三位乡邻最信服的事物，递上对应的观天实证（每人仅需递交 1 条线索）：",
+    "villagers": [
+      {
+        "id": "guisao",
+        "name": "桂嫂",
+        "preferenceDesc": "向来只信飞鸟虫畜等活物征兆",
+        "preferredClueId": "day1_seabirds_inland",
+        "fallbackClueIds": ["day2_oppressive_heat"]
+      },
+      {
+        "id": "ashui",
+        "name": "阿水",
+        "preferenceDesc": "只认东海波涛与渔港风浪实据",
+        "preferredClueId": "day1_long_swell",
+        "fallbackClueIds": ["day3_blood_sunset"]
+      },
+      {
+        "id": "zhou",
+        "name": "周县丞",
+        "preferenceDesc": "唯信县志旧档与观天司白纸黑字实录",
+        "preferredClueId": "day3_master_record",
+        "fallbackClueIds": ["day2_radiating_cirrus"]
+      }
+    ]
+  },
+  "hints": [
+    "别忘了切遍右下角「第一日 / 第二日 / 第三日」！第 1 关学过的「晚霞行千里」有大风例外——对照鲁伯手记批注，今天火红妖异的晚霞正是大风暴前兆！",
+    "从「无风长浪」「海鸟往岸上飞」「卷云辐射铺开」「火红异常晚霞」「鲁伯旧记」中配满 3 条凭据，报「百年大风将至」并嘱咐全镇上山撤离；说服时分别选：桂嫂←海鸟、阿水←长浪、周县丞←鲁伯旧记。"
+  ],
+  "reveal": {
+    "weatherAnim": "typhoon-hit",
+    "summary": "次夜子时狂风拔树掀瓦、海啸般的巨浪漫过防波堤，足足呼啸了一昼夜！",
+    "reactions": {
+      "perfect": "全镇老幼早已沿着青屏山道撤进高处山洞与观天台石屋！狂风掀翻了几间矮棚却无一人伤亡。清晨风住，鲁伯背着一捆古风竿从山顶云海间缓缓走了下来……",
+      "weatherCorrect": "你终于看破异霞识出了大风暴！只是撤离与说服稍迟一步，镇东几户没来得及收拾的屋舍船只遭了风损。",
+      "weatherWrong": "“晚霞行千里”彻底骗过了云屏镇！狂风恶浪半夜扑进街巷时镇民还在梦乡，幸好山脚少数人家警醒逃上高坡，惨重损毁令人痛心……"
+    }
+  },
+  "masterNotes": [
+    {
+      "proverbId": 1,
+      "text": "终极批注：晚霞行千里固是常态，然强风暴前亦能照出浓艳血红异霞。知其常，更须知其变！"
+    },
+    {
+      "proverbId": 14,
+      "text": "长浪、海鸟、辐射卷云、闷热与旧记互证，方破成规而救全镇。"
+    }
+  ],
+  "storyFragment": {
+    "title": "尾声前引 · 青屏山上的老脚印",
+    "text": "雨后微霁，青屏山顶观天古亭旁，一盏燃尽的旧竹灯笼与一本沾满红墨的抄本静静摆在石桌上——鲁伯半年前并未远走，他一直在山巅逐日测记东海长周期潮汛，只等小满自己看破那句“晚霞行千里”。"
+  },
+  "reviewObservation": "第一日巷口无风、第三日红霞满天，正是那句最先学会的谚语把全镇人哄在了危险里。经验只管常理，把天地物候连成一整张网，才能救下这一镇的人。",
+  "weatherLog": {
+    "day": "第 10 日（初秋）",
+    "weather": "百年大风",
+    "note": "无风长浪、海鸟避逃、辐射卷云、血红异霞"
+  },
+  "flags": {}
+}

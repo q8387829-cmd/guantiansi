@@ -1,0 +1,183 @@
+{
+  "id": 8,
+  "title": "月晕",
+  "act": "第三幕 · 大风将至",
+  "season": "夏末",
+  "subtitle": "夜色深沉，提灯循着月色与暗海寻风兆",
+  "forecastDay": "次日",
+  "sceneMode": "night-lantern",
+  "timeSlots": [
+    {
+      "id": "night",
+      "label": "入夜",
+      "weatherTint": "night-lantern"
+    }
+  ],
+  "intro": [
+    {
+      "who": "小满",
+      "avatar": "xiaoman",
+      "text": "入夜后海边静得出奇，可鲁伯留下的灯笼油光竟微微打颤……我得提着灯笼把夜空与外海仔细照一照。"
+    },
+    {
+      "who": "豆子",
+      "avatar": "douzi",
+      "text": "小满姐，这黑灯瞎火的，只有灯笼照到的那一圈才看得清呀！"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "moon_halo",
+      "zone": "云屏镇",
+      "x": 1180,
+      "y": 155,
+      "timeSlot": "night",
+      "clue": "月晕",
+      "real": true,
+      "artType": "moon_halo",
+      "closeupTitle": "明月四周套起巨大灰白光环",
+      "description": "抬灯仰望夜空，银月外面竟套了一圈宽宽的灰白光晕，高空仿佛蒙着极薄的冰晶云纱。"
+    },
+    {
+      "id": "stars_twinkling",
+      "zone": "青屏山",
+      "x": 560,
+      "y": 145,
+      "timeSlot": "night",
+      "clue": "星星闪得厉害",
+      "real": true,
+      "artType": "stars_twinkling",
+      "closeupTitle": "山巅星斗剧烈闪烁颤动",
+      "description": "高空星辰不再安稳，仿佛隔着晃动的水幕急促眨眼，说明高空风切与气流已乱。"
+    },
+    {
+      "id": "long_swell",
+      "zone": "东海",
+      "x": 2110,
+      "y": 485,
+      "timeSlot": "night",
+      "clue": "远处海面有涌浪",
+      "real": true,
+      "artType": "long_swell",
+      "closeupTitle": "无风夜海滚来长条大涌",
+      "description": "灯光照亮防波堤外：今夜分明一点风声都没有，黑漆漆的海面却一条接一条推来沉重长浪，砰砰撞击堤脚。"
+    },
+    {
+      "id": "harbor_still_flag",
+      "zone": "渔港",
+      "x": 1740,
+      "y": 425,
+      "timeSlot": "night",
+      "clue": "码头夜旗低垂",
+      "real": false,
+      "artType": "harbor_still_flag",
+      "closeupTitle": "渔港桅杆旗帜纹丝不动",
+      "description": "提灯照向港内桅杆，鱼旗软塌塌垂在杆旁，连半丝海风都感觉不到。"
+    },
+    {
+      "id": "fireflies_field",
+      "zone": "田野",
+      "x": 835,
+      "y": 500,
+      "timeSlot": "night",
+      "clue": "田间萤火悠悠",
+      "real": false,
+      "artType": "fireflies_field",
+      "closeupTitle": "夜稻田里萤火虫微光起落",
+      "description": "田埂草丛间几只夏末萤火虫一明一灭地飞着，倒显得夏夜十分静谧。"
+    }
+  ],
+  "unlockProverbs": [13, 14],
+  "logicalPairs": [
+    {
+      "clueId": "moon_halo",
+      "proverbId": 13,
+      "implies": ["次日中午起大风"],
+      "deductionLabel": "月晕而风",
+      "isTruth": true
+    },
+    {
+      "clueId": "stars_twinkling",
+      "proverbId": 13,
+      "implies": ["次日中午起大风"],
+      "deductionLabel": "高空气流乱⇒将风",
+      "isTruth": true
+    },
+    {
+      "clueId": "long_swell",
+      "proverbId": 14,
+      "implies": ["次日中午起大风"],
+      "deductionLabel": "无风来长浪⇒狂风降",
+      "isTruth": true
+    },
+    {
+      "clueId": "harbor_still_flag",
+      "proverbId": 2,
+      "implies": ["次日晴朗无风"],
+      "deductionLabel": "夜旗不飘⇒无风",
+      "isTruth": false
+    },
+    {
+      "clueId": "fireflies_field",
+      "proverbId": 2,
+      "implies": ["次日晴朗无风"],
+      "deductionLabel": "虫光安闲⇒晴稳",
+      "isTruth": false
+    }
+  ],
+  "weatherOptions": ["次日晴朗无风", "次日小雨", "次日中午起大风", "次日大雾"],
+  "adviceOptions": [
+    {
+      "id": "moor_boats",
+      "text": "阿水：午前收船入内港加固缆绳；桂嫂：收好院中杂物"
+    },
+    {
+      "id": "sail_morning",
+      "text": "阿水：港旗未动，明日早早出海捕鱼"
+    },
+    {
+      "id": "ignore_swell",
+      "text": "桂嫂：只是寻常夜潮，照常晒谷晾衣"
+    }
+  ],
+  "answer": {
+    "weather": "次日中午起大风",
+    "chainsRequired": 2,
+    "adviceId": "moor_boats"
+  },
+  "hints": [
+    "移动手提灯笼去照亮夜空与东海吧！虽然港内眼下无风，但高空的月晕、急闪的星斗和外海的长涌都在报警。",
+    "把「月晕」（配第 13 条）和「远处海面有涌浪」（配第 14 条）连成两条凭据，选「次日中午起大风」，嘱咐阿水加固缆绳。"
+  ],
+  "reveal": {
+    "weatherAnim": "gale-noon",
+    "summary": "次日午时天色骤暗，猛烈的偏东大风呼啸着扑上云屏镇海岸，掀翻栈桥木箱。",
+    "reactions": {
+      "perfect": "渔船早在午前全部拉进内湾绑死双缆，一条船也没受损！阿水拍着船帮赞叹：“黑夜里连长浪都叫你看穿了，小满真是神了！”",
+      "weatherCorrect": "中午果然狂风大作，好在半数人听了风声收敛，只是几条小舢板磕碰受损。",
+      "weatherWrongAdviceCorrect": "午时的狂风吹翻了码头的空筐。阿水依嘱把渔船系进内港，桂嫂也早早收好了院里的东西，风头过去，两家都平安。",
+      "weatherWrong": "大风午间突然拍岸，几条没系双缆的渔船被浪头撞坏了船舷，阿水急得直跺脚。"
+    }
+  },
+  "masterNotes": [
+    {
+      "proverbId": 13,
+      "text": "月晕主高空卷层云与冰晶已至，常先于大风系统半日到一日出现。"
+    },
+    {
+      "proverbId": 14,
+      "text": "深海涌浪跑得比风暴快得多；无风起长浪，是海边最准的警钟。"
+    }
+  ],
+  "storyFragment": {
+    "title": "鲁伯手记 · 五十年前那一夜",
+    "text": "（手记中夹着一枚焦黑旧印）“五十年前秋夜，师父夜观月晕而风、外海无风来长浪，预言百年大风将毁云屏镇。满镇无人信服，唯少数几户上山躲过一劫。半年前我又推算到相近的潮期与气运……‘又要来了’——若我未能及时下山，望后来者守住云屏镇。”"
+  },
+  "reviewObservation": "港内夜旗垂着、田间萤火悠悠，那是本地尚未起风的假安稳。真正的风暴还在百里外，它的前锋早就借着高空月晕与海底长涌先一步赶到了。",
+  "weatherLog": {
+    "day": "第 8 日（夏末）",
+    "weather": "午后大风",
+    "note": "夜见月晕、星芒乱闪，无风来长浪"
+  },
+  "flags": {}
+}

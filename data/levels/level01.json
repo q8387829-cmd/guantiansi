@@ -1,0 +1,139 @@
+{
+  "id": 1,
+  "title": "晚霞",
+  "act": "第一幕 · 学会看天",
+  "season": "春",
+  "subtitle": "小满初任观天吏，首次开坛张榜",
+  "timeSlots": [
+    {
+      "id": "dusk",
+      "label": "傍晚",
+      "weatherTint": "sunset-warm"
+    }
+  ],
+  "intro": [
+    {
+      "who": "桂嫂",
+      "avatar": "guisao",
+      "text": "小满丫头，明天我想把新晒的油菜籽摊到场院里，你替我瞧瞧，明儿个放不放晴？"
+    },
+    {
+      "who": "小满",
+      "avatar": "xiaoman",
+      "text": "（鲁伯的谚语簿还在案上……我先沿云屏镇四处看看天色与物候，再写预报单。）"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "west_glow",
+      "zone": "青屏山",
+      "x": 290,
+      "y": 170,
+      "timeSlot": "dusk",
+      "clue": "西天晚霞",
+      "real": true,
+      "artType": "west_glow",
+      "closeupTitle": "青屏山西天晚霞",
+      "description": "日落青屏山后，半边天际透出澄净的胭脂与朱砂霞色，云脚收得干净，无厚云压境。"
+    },
+    {
+      "id": "smoke_straight",
+      "zone": "云屏镇",
+      "x": 1260,
+      "y": 275,
+      "timeSlot": "dusk",
+      "clue": "炊烟直上",
+      "real": true,
+      "artType": "smoke_straight",
+      "closeupTitle": "镇瓦青烟直上",
+      "description": "家家户户起灶做饭，青灰炊烟笔直拔向高空，几无歪斜吹散，风息气稳。"
+    },
+    {
+      "id": "crow_caw",
+      "zone": "云屏镇",
+      "x": 1080,
+      "y": 360,
+      "timeSlot": "dusk",
+      "clue": "乌鸦叫",
+      "real": false,
+      "artType": "crow_caw",
+      "closeupTitle": "老槐树乌鸦噪林",
+      "description": "槐树上的乌鸦忽地叫了几声。巷口有人说这是坏天气的兆头，树下那只花猫正仰着头，前爪已经搭上树皮。"
+    },
+    {
+      "id": "boats_return",
+      "zone": "渔港",
+      "x": 1780,
+      "y": 490,
+      "timeSlot": "dusk",
+      "clue": "渔船归港",
+      "real": false,
+      "artType": "boats_return",
+      "closeupTitle": "暮色渔船归港",
+      "description": "还没到掌灯的时候，几只渔船已先后掉头往码头走。舱里放着满筐的鱼，鱼贩挎着竹篮在石阶上等。"
+    }
+  ],
+  "unlockProverbs": [],
+  "logicalPairs": [
+    {
+      "clueId": "west_glow",
+      "proverbId": 1,
+      "implies": ["明日晴"],
+      "deductionLabel": "晚霞⇒明日晴",
+      "isTruth": true
+    },
+    {
+      "clueId": "smoke_straight",
+      "proverbId": 2,
+      "implies": ["明日晴"],
+      "deductionLabel": "烟直⇒天晴气稳",
+      "isTruth": true
+    }
+  ],
+  "weatherOptions": ["明日晴", "明日阴", "明日有雨", "明日大风"],
+  "adviceOptions": [
+    {
+      "id": "dry_seeds",
+      "text": "桂嫂：明日可安心晒种"
+    },
+    {
+      "id": "store_seeds",
+      "text": "桂嫂：收起菜籽防淋雨"
+    },
+    {
+      "id": "no_sail",
+      "text": "阿水：明日风大莫出海"
+    }
+  ],
+  "answer": {
+    "weather": "明日晴",
+    "chainsRequired": 1,
+    "adviceId": "dry_seeds"
+  },
+  "hints": [
+    "去青屏山看看天边的云，再到镇上看看灶屋的烟。烟往哪边去？",
+    "把「西天晚霞」拖给谚语「朝霞不出门，晚霞行千里」，或把「炊烟直上」拖给「炊烟直上，天气晴朗」，再选「明日晴」与「桂嫂：明日可安心晒种」。"
+  ],
+  "reveal": {
+    "weatherAnim": "sunny-clear",
+    "summary": "次日晨光清朗，微风不兴，晒谷场上金黄一片。",
+    "reactions": {
+      "perfect": "桂嫂喜道：“晒得透透的！小满刚上任就这么准，鲁伯没看错人！”",
+      "weatherCorrect": "天气果然放晴了，只是嘱咐没给对，桂嫂一早急忙跑来再问了一遍才敢摊开菜籽。",
+      "weatherWrong": "次日明明万里晴空，云屏镇晒谷场却空着，桂嫂捧着半袋菜籽叹了口气。"
+    }
+  },
+  "masterNotes": [
+    {
+      "proverbId": 1,
+      "text": "西霞多主干晴，此乃常理；然大风前亦有异霞，经验有界，须慎之。"
+    }
+  ],
+  "reviewObservation": "乌鸦是冲着树下的猫叫，渔船回来是赶着卖鱼。记一笔热闹容易，断天时还得回头看晚霞和烟柱。",
+  "weatherLog": {
+    "day": "第 1 日（春）",
+    "weather": "晴",
+    "note": "西天晚霞澄净，炊烟直上"
+  },
+  "flags": {}
+}

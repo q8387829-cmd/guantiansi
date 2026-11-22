@@ -1,0 +1,222 @@
+{
+  "id": 9,
+  "title": "朝霞",
+  "act": "第三幕 · 大风将至",
+  "season": "盛夏",
+  "subtitle": "盛夏早霞不同春暮，上午晴好而午后多变",
+  "forecastDay": "今日",
+  "splitForecast": true,
+  "morningWeatherOptions": ["上午晴", "上午阴", "上午有雨"],
+  "afternoonWeatherOptions": ["午后晴", "午后阴", "午后雷阵雨", "午后大风"],
+  "timeSlots": [
+    {
+      "id": "dawn",
+      "label": "清晨",
+      "weatherTint": "summer-dawn"
+    },
+    {
+      "id": "noon",
+      "label": "正午",
+      "weatherTint": "summer-noon"
+    }
+  ],
+  "intro": [
+    {
+      "who": "阿水",
+      "avatar": "ashui",
+      "text": "清早东海升起这么红的朝霞，老话都念“朝霞不出门”。今儿盛夏大好太阳天，我到底能不能抢着上午出一趟近海？"
+    },
+    {
+      "who": "钱货郎",
+      "avatar": "qian",
+      "text": "俺从南边听来一句外地传谚：“早晨烧霞，午后雷雨”。莫不是上午能晴、过了晌午才翻脸？"
+    }
+  ],
+  "introByFlag": {
+    "level4_ashui": {
+      "sailed_into_wind": [
+        {
+          "who": "阿水",
+          "avatar": "ashui",
+          "text": "（阿水拧着眉）上回初夏听你预报害我在大风里折了渔网！今儿东天烧着朝霞，你要拿不出至少三条实打实的凭据，我可不听你吩咐！"
+        },
+        {
+          "who": "钱货郎",
+          "avatar": "qian",
+          "text": "俺倒记得一句外地说法：“早晨烧霞，午后雷雨”。小满丫头，今日上午与午后怕是要分开看咯！"
+        }
+      ]
+    }
+  },
+  "dynamicChainsRule": {
+    "flagKey": "level4_ashui",
+    "flagValue": "sailed_into_wind",
+    "requiredChains": 3,
+    "notice": "【标记 C 生效】第 4 关曾令阿水出海遇险，今日须给足 3 条凭据方能令他信服。"
+  },
+  "hotspots": [
+    {
+      "id": "morning_glow",
+      "zone": "东海",
+      "x": 2050,
+      "y": 175,
+      "timeSlot": "dawn",
+      "clue": "朝霞",
+      "real": true,
+      "artType": "morning_glow",
+      "closeupTitle": "清晨 · 东海赤红烧霞",
+      "description": "东方海天交界处漫开浓艳的赤霞，照得渔港屋瓦透亮，似晴却又透着一股燥热。"
+    },
+    {
+      "id": "muggy_calm",
+      "zone": "云屏镇",
+      "x": 1220,
+      "y": 375,
+      "timeSlot": "dawn",
+      "clue": "闷热无风",
+      "real": true,
+      "artType": "muggy_calm",
+      "closeupTitle": "清晨 · 镇巷蒸闷无风",
+      "description": "才刚天亮，巷子里水汽却像罩在蒸笼里，衣裳黏在背上发汗，梧桐叶纹丝不动。"
+    },
+    {
+      "id": "magpie_chatter",
+      "zone": "云屏镇",
+      "x": 1080,
+      "y": 355,
+      "timeSlot": "dawn",
+      "clue": "喜鹊叫",
+      "real": false,
+      "artType": "magpie_chatter",
+      "closeupTitle": "清晨 · 老槐树喜鹊噪枝",
+      "description": "两只喜鹊停在槐树梢头喳喳叫不停，路人乐呵呵地讨口彩：“喜鹊报喜，一天都顺！”"
+    },
+    {
+      "id": "cumulus_tower",
+      "zone": "田野",
+      "x": 780,
+      "y": 140,
+      "timeSlot": "noon",
+      "clue": "正午积云冲高",
+      "real": true,
+      "artType": "cumulus_tower",
+      "closeupTitle": "正午 · 白云向上鼓胀成高塔",
+      "description": "转到正午，上午晴空中忽地耸起一座座花菜头般的厚白高云塔，底平顶高、暗影渐沉——盛夏对流雷云已成！"
+    },
+    {
+      "id": "noon_sun_blazing",
+      "zone": "渔港",
+      "x": 1680,
+      "y": 215,
+      "timeSlot": "noon",
+      "clue": "正午烈日灼人",
+      "real": false,
+      "artType": "noon_sun_blazing",
+      "closeupTitle": "正午 · 码头日头耀眼炙热",
+      "description": "烈日仍炙烤着青石码头，有人晒得睁不开眼，直呼“热成这样哪会下雨，越晚越晴”。"
+    }
+  ],
+  "unlockProverbs": [15],
+  "logicalPairs": [
+    {
+      "clueId": "morning_glow",
+      "proverbId": 15,
+      "implies": ["上午晴，午后雷阵雨"],
+      "deductionLabel": "早晨烧霞⇒午后雷雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "muggy_calm",
+      "proverbId": 15,
+      "implies": ["上午晴，午后雷阵雨"],
+      "deductionLabel": "闷热聚湿⇒午后对流",
+      "isTruth": true
+    },
+    {
+      "clueId": "cumulus_tower",
+      "proverbId": 15,
+      "implies": ["上午晴，午后雷阵雨"],
+      "deductionLabel": "积云冲高⇒午后雷阵雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "morning_glow",
+      "proverbId": 1,
+      "implies": ["上午晴，午后雷阵雨", "上午有雨，午后大风"],
+      "deductionLabel": "朝霞不出门⇒今日有雨",
+      "isTruth": true
+    },
+    {
+      "clueId": "noon_sun_blazing",
+      "proverbId": 1,
+      "implies": ["上午晴，午后晴"],
+      "deductionLabel": "正午烈日⇒全天干晴",
+      "isTruth": false
+    },
+    {
+      "clueId": "magpie_chatter",
+      "proverbId": 2,
+      "implies": ["上午晴，午后晴"],
+      "deductionLabel": "喜鹊闹枝⇒全天晴",
+      "isTruth": false
+    }
+  ],
+  "weatherOptions": [
+    "上午晴，午后雷阵雨",
+    "上午晴，午后晴",
+    "上午有雨，午后大风",
+    "上午阴，午后阴"
+  ],
+  "adviceOptions": [
+    {
+      "id": "morning_work_afternoon_shelter",
+      "text": "桂嫂：上午抢晒抢收；阿水：午前必须归港避雷"
+    },
+    {
+      "id": "all_day_dry_sail",
+      "text": "喜鹊报喜烈日当空，全天正常晒谷出海"
+    },
+    {
+      "id": "morning_halt_all",
+      "reactionKey": "harborClosedAllDay",
+      "text": "朝霞不出门，上午起便全天封港停晒"
+    }
+  ],
+  "answer": {
+    "weather": "上午晴，午后雷阵雨",
+    "weatherMorning": "上午晴",
+    "weatherAfternoon": "午后雷阵雨",
+    "chainsRequired": 2,
+    "adviceId": "morning_work_afternoon_shelter"
+  },
+  "hints": [
+    "记得点右下角切换「清晨 ⇄ 正午」看积云变化！今天盛夏“早晨烧霞”配闷热积云，上午还晴、午后才会猛地下起对流雷雨。",
+    "在预报单把上午选「上午晴」、午后选「午后雷阵雨」，用「朝霞」「闷热无风」「正午积云冲高」配第 15 条谚语，嘱咐午前归港避雷。"
+  ],
+  "reveal": {
+    "weatherAnim": "storm-afternoon",
+    "summary": "上午晴朗炙热，刚过未时天顶乌云翻滚，轰隆闷雷炸响后骤雨如注。",
+    "reactions": {
+      "perfect": "桂嫂抢在上午把半干菜籽晒透收回屋，阿水刚好在第一声闷雷响前靠岸系稳船缆，连连向小满竖起大拇指！",
+      "weatherCorrect": "果真上午晴、午后雷阵雨，只是嘱咐没卡准收工时辰，大伙忙得手脚慌乱。",
+      "weatherWrongAdviceCorrect": "午后的雷雨打湿了榜。桂嫂上午抢晒的菜籽已经入仓，阿水也在午前依嘱归港，隔着雨幕朝观天台挥了挥手。",
+      "harborClosedAllDay": "桂嫂一早收了晒匾，阿水也整日拴着渔船。两家都避过了午后的雷雨，只是上午放晴的那半天，再想抢收和捕鱼已经晚了。",
+      "weatherWrong": "午后雷云如墨倒压下来、电闪雷鸣浇下暴雨！镇民没来得及分时段避险，被雷阵雨淋得狼狈不堪。"
+    }
+  },
+  "masterNotes": [
+    {
+      "proverbId": 15,
+      "text": "盛夏清晨烧霞兼蒸闷无风，日光暴晒至午后激起强对流，故常见上午晴热而午后骤雷雨。"
+    }
+  ],
+  "reviewObservation": "喜鹊叫是讨个吉庆话，正午烈日反倒正是催发对流雷云的火炉。第 1 关只报“明日”，盛夏对流天却得把上午和午后切开来看。",
+  "weatherLog": {
+    "day": "第 9 日（盛夏）",
+    "weather": "上午晴，午后雷阵雨",
+    "note": "朝霞闷热，正午积云冲高起雷"
+  },
+  "flags": {
+    "flagC": "level4_ashui_trust"
+  }
+}

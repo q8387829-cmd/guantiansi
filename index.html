@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>观天司 · 云屏镇天气推理绘卷</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 全屏宣纸纤维纹理层与 Canvas 墨晕动效层 -->
+  <div class="paper-texture-overlay" aria-hidden="true"></div>
+  <canvas id="ink-fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="stage-wrapper">
+    <main class="sketchbook-stage" id="sketchbook-stage">
+      <!-- 顶部细眉栏 -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="brand-mini" id="btn-back-title" title="返回卷首选关" type="button">观天司 · 速写本</button>
+          <span class="level-badge" id="top-level-badge">第 1 关 · 晚霞</span>
+          <span class="season-badge" id="top-season-badge">春</span>
+          <span class="replay-pill hidden" id="top-replay-pill">重玩刷新印章中（不影响主线存档）</span>
+        </div>
+        <div class="top-bar-right">
+          <span class="reputation-pill" id="top-reputation-pill" data-tier="中">信誉：中（50）</span>
+          <button class="mini-btn top-menu-btn" id="btn-top-menu" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="top-menu-popover">卷轴菜单 ☰</button>
+        </div>
+      </header>
+
+      <!-- 顶部卷轴菜单弹层 -->
+      <div class="top-menu-popover hidden" id="top-menu-popover" role="menu" aria-labelledby="btn-top-menu">
+        <button class="top-menu-item" data-sound-toggle aria-label="音效" aria-pressed="true" type="button" role="menuitem">音效开</button>
+        <button class="top-menu-item" id="btn-reopen-intro" type="button" role="menuitem">重温前情对话</button>
+        <button class="top-menu-item" id="btn-open-records" type="button" role="menuitem">观天簿 · 印章总览</button>
+        <button class="top-menu-item hidden" id="btn-open-telemetry" type="button" role="menuitem">观天录考（调试）</button>
+        <div class="top-menu-divider" role="separator"></div>
+        <button class="top-menu-item is-danger" id="btn-reset-save" type="button" role="menuitem">重置存档…</button>
+      </div>
+
+      <!-- 中央工作区：100% 全宽长卷全景 + 速写本线索条 & 手记线装封面入口 -->
+      <div class="main-workspace">
+        <section class="left-column">
+          <!-- 上：云屏镇全景 -->
+          <div class="panorama-panel" id="panorama-panel">
+            <div class="panorama-hint-bar">
+              <span class="clue-progress-tag hidden" id="clue-progress-tag">当前时段：傍晚</span>
+              <span class="scene-compass hidden" id="scene-compass">〔罗盘〕西 青屏山 ← 云屏镇 → 东 东海</span>
+            </div>
+
+            <div class="panorama-viewport" id="panorama-viewport">
+              <div class="panorama-canvas-wrap" id="panorama-canvas-wrap"></div>
+              <div class="panorama-tint-overlay" id="panorama-tint-overlay"></div>
+              <div class="lantern-overlay hidden" id="lantern-overlay"></div>
+            </div>
+
+            <div class="panorama-scroll-hint" id="panorama-scroll-hint">左右拖动 / 滚轮浏览云屏镇全景 · 点击水墨圈凑近观察</div>
+
+            <!-- 底部区位导航 -->
+            <nav class="zone-nav" id="zone-nav" aria-label="云屏镇区位跳转">
+              <button class="zone-btn active" type="button" data-zone-x="0">青屏山</button>
+              <button class="zone-btn" type="button" data-zone-x="0.25">田野</button>
+              <button class="zone-btn" type="button" data-zone-x="0.5">云屏镇</button>
+              <button class="zone-btn" type="button" data-zone-x="0.75">渔港</button>
+              <button class="zone-btn" type="button" data-zone-x="1">东海</button>
+            </nav>
+
+            <!-- 右下：多时段 / 多日切换（2个时段保留单按钮，3个时段显示页签） -->
+            <div class="time-toggle-wrap hidden" id="time-toggle-wrap">
+              <div class="time-slot-tabs hidden" id="time-slot-tabs"></div>
+              <button class="time-toggle-btn pulse-attn" id="btn-time-toggle" type="button">清晨 ⇄ 正午</button>
+            </div>
+          </div>
+
+          <!-- 下：速写本线索槽 + 线装《鲁伯手记 · 谚语谱》入口 -->
+          <section class="sketchbook-panel" aria-label="小满的速写本">
+            <div class="sketch-heading-col">
+              <div class="panel-heading-vert">速写本</div>
+              <span class="sketch-slot-count" id="sketch-slot-count">0/0</span>
+            </div>
+            <div class="sketch-cards-track" id="sketch-cards-track"></div>
+            <button class="journal-dock-btn" id="btn-dock-journal" type="button" title="翻开《鲁伯手记》查谚语谱配对线索、阅天气日志与朱批">
+              <span class="dock-book-spine" aria-hidden="true"></span>
+              <span class="dock-book-body">
+                <span class="dock-book-title">鲁伯手记 · 谚语谱</span>
+                <span class="dock-book-status" id="dock-journal-status">已录 0 则 · 点此合谚</span>
+              </span>
+              <span class="dock-book-badge hidden" id="dock-journal-badge">日志可摘</span>
+            </button>
+          </section>
+        </section>
+      </div>
+
+      <!-- 底部全宽：预报单 -->
+      <footer class="forecast-bar" aria-label="观天司预报单">
+        <div class="forecast-sentence">
+          <span class="forecast-chunk">
+            <span class="forecast-step-dot" id="status-weather" aria-hidden="true">○</span>
+            <strong id="forecast-day-label">〔明日〕</strong>
+            <span class="ink-picker" data-picker-for="forecast-weather">
+              <select class="ink-select ink-select-native" id="forecast-weather" aria-label="选择天气"></select>
+            </span>
+            <span class="ink-picker hidden" data-picker-for="forecast-weather-afternoon">
+              <select class="ink-select ink-select-native hidden" id="forecast-weather-afternoon" aria-label="选择午后天气"></select>
+            </span>
+          </span>
+
+          <span class="forecast-chunk">
+            <span class="forecast-step-dot" id="status-evidence" aria-hidden="true">○</span>
+            <strong>凭据：</strong>
+            <span class="chains-area" id="forecast-chains-area"></span>
+            <span class="forecast-flag-note hidden" id="forecast-flag-note"></span>
+          </span>
+
+          <span class="forecast-chunk">
+            <span class="forecast-step-dot" id="status-advice" aria-hidden="true">○</span>
+            <strong>嘱咐：</strong>
+            <span class="ink-picker" data-picker-for="forecast-advice">
+              <select class="ink-select ink-select-native" id="forecast-advice" aria-label="选择嘱咐"></select>
+            </span>
+          </span>
+        </div>
+
+        <div class="forecast-actions">
+          <button class="btn-hint" id="btn-hint" type="button">
+            师门提点 <span id="forecast-hint-counter">(0/2)</span>
+          </button>
+          <button class="btn-seal-submit is-unready" id="btn-seal-submit" type="button">盖印张榜</button>
+          <button class="btn-seal-submit hidden" id="btn-resume-persuasion" type="button">呈上实证</button>
+        </div>
+      </footer>
+
+      <!-- Toast 轻提示 -->
+      <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+      <!-- 封面 / 选关覆盖层 -->
+      <section class="title-overlay" id="title-overlay">
+        <div class="title-corner-tools">
+          <button class="mini-btn title-tool-btn" id="btn-title-records" type="button">观天簿</button>
+          <button class="mini-btn title-tool-btn" data-sound-toggle aria-label="音效" aria-pressed="true" type="button">音效开</button>
+          <button class="mini-btn title-tool-btn hidden" id="btn-title-telemetry" type="button">录考调试</button>
+        </div>
+        <div class="title-emblem">
+          <h1 class="title-main">观天司</h1>
+          <svg class="title-seal-svg" viewBox="0 0 64 64" role="img" aria-label="观天司印 全十卷" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="58" height="58" rx="4" fill="rgba(184,58,46,0.06)" stroke="#B83A2E" stroke-width="3.2"/>
+            <rect x="8.5" y="8.5" width="47" height="47" rx="2" fill="none" stroke="#B83A2E" stroke-width="1.2" opacity="0.78"/>
+            <text x="41" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#B83A2E">观</text>
+            <text x="41" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#B83A2E">天</text>
+            <text x="22" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#B83A2E">司</text>
+            <text x="22" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#B83A2E">印</text>
+          </svg>
+        </div>
+        <p class="title-tagline">
+          少女小满接任云屏镇观天吏，无仪无器，惟凭云、鸟、虫、浪与鲁伯留下的谚语簿察看天时。<br/>
+          请先观天象，再合谚语，谨记——<strong>谚语并非总是对的。</strong>
+        </p>
+        <div class="title-cta-row">
+          <button class="btn-seal-submit" id="btn-start-continue" type="button">开坛观天</button>
+          <button class="btn-ink-secondary" id="btn-start-prologue" type="button">序章 · 到任</button>
+          <button class="btn-ink-secondary" id="btn-title-journal" type="button">翻阅鲁伯手记</button>
+          <button class="btn-ink-secondary hidden" id="btn-title-epilogue" type="button">重温尾声结局</button>
+        </div>
+        <p class="title-summary-line" id="title-reputation-summary"></p>
+        <div class="level-cards-grid" id="level-cards-grid"></div>
+      </section>
+
+      <!-- 序章：到任模态框 -->
+      <div class="stage-overlay hidden" id="modal-prologue">
+        <div class="ink-modal intro-modal">
+          <h2 class="ink-modal-title">序章 · 到任（早春）</h2>
+          <div class="dialogue-list" id="prologue-dialogue-list"></div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button class="btn-ink-secondary" id="btn-prologue-skip" type="button">跳过序章</button>
+            <button class="btn-ink-primary" id="btn-prologue-next" type="button">继续</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 开场对话模态框 -->
+      <div class="stage-overlay hidden" id="modal-intro">
+        <div class="ink-modal intro-modal">
+          <h2 class="ink-modal-title" id="intro-title">第 1 关 · 晚霞</h2>
+          <div class="dialogue-list" id="intro-dialogue-list"></div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button class="btn-ink-secondary" id="btn-intro-skip" type="button">跳过对话</button>
+            <button class="btn-ink-primary" id="btn-intro-next" type="button">继续</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 圆形凑近特写模态框 -->
+      <div class="stage-overlay hidden" id="modal-closeup">
+        <div class="ink-modal closeup-modal">
+          <h2 class="ink-modal-title" id="closeup-title">凑近观察</h2>
+          <div class="closeup-circle-frame" id="closeup-circle-frame"></div>
+          <div class="closeup-clue-badge" id="closeup-clue-badge">线索词</div>
+          <p class="closeup-desc" id="closeup-desc"></p>
+          <div style="display:flex;justify-content:center;gap:10px;">
+            <button class="btn-ink-secondary" id="btn-closeup-close" type="button">退回远景</button>
+            <button class="btn-seal-submit" id="btn-closeup-collect" type="button">记入速写本</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 师父手记两层提示模态框（古旧线装笔记UI） -->
+      <div class="stage-overlay hidden" id="modal-hints">
+        <div class="old-notebook-modal hints-notebook-modal">
+          <div class="old-notebook-spread">
+            <div class="notebook-page page-left">
+              <div class="notebook-page-header">
+                <span>鲁伯手记 · 观天提点</span>
+                <span>观天司旧录</span>
+              </div>
+              <div class="notebook-page-content">
+                <h2 class="handwritten-heading">师门嘱咐 · 不可不知</h2>
+                <p class="handwritten-body">
+                  小满：观天之道，首在细察物候、次在辨明时地。若一时拿不准，不妨翻翻我旧日留下的这几行提点。
+                </p>
+                <p class="handwritten-xiaoman">
+                  （记：翻看师父提点不扣印章，每关共两层，尽可放心参详。）
+                </p>
+              </div>
+              <div class="notebook-seal-mark" aria-hidden="true">鲁</div>
+            </div>
+            <div class="notebook-spine-stitch" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="notebook-page page-right">
+              <div class="notebook-page-header">
+                <span>朱墨眉批</span>
+                <span>提点之页</span>
+              </div>
+              <div class="notebook-page-content" id="hints-body"></div>
+            </div>
+          </div>
+          <div class="notebook-desk-bar">
+            <button class="btn-ink-secondary" id="btn-close-hints" type="button">合上手记</button>
+            <button class="btn-seal-submit" id="btn-reveal-next-hint" type="button">翻看下一层提示</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 揭晓过场与三印章模态框 -->
+      <div class="stage-overlay hidden" id="modal-reveal">
+        <div class="ink-modal reveal-modal">
+          <h2 class="ink-modal-title" id="reveal-title">次日天象揭晓</h2>
+          <div class="reveal-stage-box" id="reveal-stage-box">
+            <div class="reveal-weather-summary" id="reveal-weather-summary"></div>
+          </div>
+          <div class="reveal-compare-grid" id="reveal-compare-grid"></div>
+          <p id="reveal-reaction" style="font-size:13px;line-height:1.5;margin:5px 0;"></p>
+          <div class="stamps-row" id="reveal-stamps-row"></div>
+          <div class="flag-notice-box hidden" id="reveal-flag-box"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+            <button class="btn-seal-submit" id="btn-reveal-to-review" type="button">翻开鲁伯复盘手记</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 复盘朱批模态框（古旧线装双页旧笔记） -->
+      <div class="stage-overlay hidden" id="modal-review">
+        <div class="old-notebook-modal review-notebook-modal">
+          <div id="review-notes-container"></div>
+          <div class="notebook-desk-bar">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <h2 class="ink-modal-title" id="review-title" style="margin:0;border:none;padding:0;font-size:15.5px;color:#F3EDE0;">复盘 · 鲁伯朱批</h2>
+              <span style="font-size:12px;color:rgba(243,237,224,0.84);">已写回《鲁伯手记》「谚语谱」与「天气日志」</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn-ink-secondary" id="btn-review-replay" type="button">重玩本关</button>
+              <button class="btn-ink-secondary hidden" id="btn-review-telemetry" type="button">查看观天录考</button>
+              <button class="btn-seal-submit" id="btn-review-next" type="button">进入下一关</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 全本《鲁伯手记》统一古旧线装手册（融入谚语谱配对 + 天气日志 + 朱批实录 + 旧记残页） -->
+      <div class="stage-overlay hidden" id="modal-journal">
+        <div class="old-notebook-modal journal-notebook-modal">
+          <div class="notebook-tabs">
+            <button class="notebook-tab-btn active" id="journal-tab-proverbs" type="button">谚语谱</button>
+            <button class="notebook-tab-btn" id="journal-tab-log" type="button">天气日志<span class="tab-dot hidden" id="journal-tab-log-badge">可摘</span></button>
+            <button class="notebook-tab-btn" id="journal-tab-notes" type="button">朱批实录</button>
+            <button class="notebook-tab-btn" id="journal-tab-fragments" type="button">旧记残页</button>
+          </div>
+
+          <!-- 跨页 1：谚语谱（左：本关速写线索与已成凭据 | 右：手写于横格旧纸上的谚语谱与师批） -->
+          <div class="old-notebook-spread" id="journal-spread-proverbs">
+            <div class="notebook-page page-left">
+              <div class="notebook-page-header">
+                <span>小满速写 · 本关物候线索</span>
+                <span id="journal-clue-count-sub">点选或拖至右页合谚</span>
+              </div>
+              <div class="notebook-page-content notebook-proverbs-left">
+                <div class="journal-clues-list" id="journal-clues-list"></div>
+                <div class="journal-chains-section">
+                  <div class="handwritten-label">已配凭据（同步至案桌预报单）</div>
+                  <div class="journal-chains-preview" id="journal-chains-preview"></div>
+                </div>
+              </div>
+            </div>
+            <div class="notebook-spine-stitch" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="notebook-page page-right">
+              <div class="notebook-page-header">
+                <span>鲁伯谚语谱 · 物候合谚</span>
+                <span id="proverbs-count-sub">已收 0 条</span>
+              </div>
+              <div class="notebook-page-content">
+                <div class="proverbs-list notebook-proverbs-list" id="proverbs-list"></div>
+              </div>
+              <div class="notebook-seal-mark" aria-hidden="true">鲁</div>
+            </div>
+          </div>
+
+          <!-- 跨页 2：天气日志（左：天时簿说明与第 6 关连雨摘录 | 右：手写逐日天候实录） -->
+          <div class="old-notebook-spread hidden" id="journal-spread-log">
+            <div class="notebook-page page-left">
+              <div class="notebook-page-header">
+                <span>观天司 · 逐日天时簿</span>
+                <span>案头抄录</span>
+              </div>
+              <div class="notebook-page-content">
+                <h3 class="handwritten-heading">观天宜参旧日阴晴</h3>
+                <p class="handwritten-body">
+                  天地之气非止一日所致。晨间大雾是否散晴、连雨之后田海若何，皆须翻检前几日实录，不可孤立断天。
+                </p>
+                <p class="handwritten-xiaoman">
+                  小满按：每回揭晓次日天象后，风霜雨露皆自记入右页实录之中。观天久了，往日连阴连晴亦成手边实据，遇疑时自可摘出参详。
+                </p>
+                <div class="weather-log-action hidden" id="weather-log-action">
+                  <button class="btn-log-extract" id="btn-weather-log-extract" type="button">摘录「前几日连雨」入速写本</button>
+                </div>
+              </div>
+            </div>
+            <div class="notebook-spine-stitch" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="notebook-page page-right">
+              <div class="notebook-page-header">
+                <span>云屏镇天气实录</span>
+                <span>逐日记存</span>
+              </div>
+              <div class="notebook-page-content">
+                <div class="weather-log-list notebook-log-list" id="weather-log-list"></div>
+              </div>
+              <div class="notebook-seal-mark" aria-hidden="true">鲁</div>
+            </div>
+          </div>
+
+          <!-- 跨页 3：朱批实录 / 旧记残页 多页翻阅 -->
+          <div class="old-notebook-spread hidden" id="journal-spread-pages">
+            <div class="notebook-page page-left" id="journal-left-page"></div>
+            <div class="notebook-spine-stitch" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="notebook-page page-right" id="journal-right-page"></div>
+          </div>
+
+          <div class="notebook-desk-bar">
+            <div class="notebook-pager hidden" id="journal-pager-wrap">
+              <button class="btn-ink-secondary" id="btn-journal-prev" type="button">← 上一页</button>
+              <span class="journal-page-indicator" id="journal-page-indicator">第 1 / 1 页</span>
+              <button class="btn-ink-secondary" id="btn-journal-next" type="button">下一页 →</button>
+            </div>
+            <div class="journal-desk-tip" id="journal-desk-tip">点选左页线索后，再点右页谚语即可连成凭据</div>
+            <button class="btn-seal-submit" id="btn-close-journal" type="button">合上手记</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 10 关终章：说服三位村民模态框 -->
+      <div class="stage-overlay hidden" id="modal-persuade">
+        <div class="ink-modal reveal-modal">
+          <h2 class="ink-modal-title">终章抉择 · 说服全镇避风</h2>
+          <p id="persuade-intro" style="font-size:13px;line-height:1.55;margin-top:0;"></p>
+          <div id="persuade-villagers-list"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+            <button class="btn-seal-submit" id="btn-persuade-submit" type="button">分头立证 · 鸣锣撤离</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 尾声：雨后与鲁伯下落模态框 -->
+      <div class="stage-overlay hidden" id="modal-epilogue">
+        <div class="ink-modal reveal-modal">
+          <h2 class="ink-modal-title" id="epilogue-title">尾声 · 雨后</h2>
+          <div style="text-align:center;">
+            <span class="epilogue-badge" id="epilogue-ending-badge">结局</span>
+          </div>
+          <p id="epilogue-story" style="font-size:14px;line-height:1.68;margin:6px 0 10px;"></p>
+          <div class="master-note-card" id="epilogue-lupo"></div>
+          <p id="epilogue-summary" style="font-size:12.5px;color:var(--ink-mid);line-height:1.55;margin:8px 0 14px;"></p>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button class="btn-ink-secondary" id="btn-epilogue-title" type="button">返回卷首</button>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn-ink-secondary hidden" id="btn-epilogue-telemetry" type="button">试玩录考</button>
+              <button class="btn-seal-submit" id="btn-epilogue-records" type="button">翻阅观天簿 · 十卷印章</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 玩家向：观天簿 · 十卷印章总览 -->
+      <div class="stage-overlay hidden" id="modal-records">
+        <div class="ink-modal records-modal">
+          <h2 class="ink-modal-title">观天簿 · 十卷印章总览</h2>
+          <div class="records-summary-bar" id="records-summary-bar"></div>
+          <div class="records-grid" id="records-grid"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+            <button class="btn-seal-submit" id="btn-close-records" type="button">合上观天簿</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 重置存档二次确认 -->
+      <div class="stage-overlay hidden" id="modal-reset-confirm">
+        <div class="ink-modal confirm-modal">
+          <h2 class="ink-modal-title">确认重置存档？</h2>
+          <p class="confirm-body">此操作将清空全部十卷主线进度、已得印章、小满信誉、鲁伯朱批与天气实录，使绘卷回到初到云屏镇时的状态，且不可撤销。</p>
+          <div class="confirm-actions">
+            <button class="btn-ink-secondary" id="btn-reset-cancel" type="button">暂不清空</button>
+            <button class="btn-seal-submit" id="btn-reset-confirm" type="button">确认清空存档</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 观天录考与通关实绩面板（仅 ?debug=1 启用） -->
+      <div class="stage-overlay hidden" id="modal-telemetry">
+        <div class="ink-modal telemetry-modal">
+          <h2 class="ink-modal-title">观天司 · 录考与推演实绩</h2>
+          <div id="telemetry-p1-summary" style="font-size:13px;line-height:1.5;margin-bottom:10px;color:#A0674B;"></div>
+          <div class="metrics-kpi-grid" id="telemetry-kpis"></div>
+          <table class="telemetry-table">
+            <thead>
+              <tr>
+                <th>关卡</th>
+                <th>首通耗时</th>
+                <th>观测 / 推理</th>
+                <th>首报天候</th>
+                <th>印章</th>
+                <th>提示次数</th>
+                <th>无效试错</th>
+              </tr>
+            </thead>
+            <tbody id="telemetry-table-body"></tbody>
+          </table>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;gap:8px;">
+              <button class="btn-ink-secondary" id="btn-copy-telemetry" type="button">复制 JSON</button>
+              <button class="btn-ink-secondary" id="btn-export-telemetry" type="button">下载试玩日志</button>
+            </div>
+            <button class="btn-ink-primary" id="btn-close-telemetry" type="button">关闭</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 经典顺序脚本加载，确保 file:// 双击零 CORS 报错 -->
+  <script src="data/embedded-data.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/telemetry.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/ink-fx.js"></script>
+  <script src="js/scene-art.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/notebook.js"></script>
+  <script src="js/forecast.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
